@@ -31,12 +31,12 @@ function getHumanChoice() {
 
 
 
-function capitalize(word){
+function capitalize(word) {
     if (!word) return "";
     return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
-    function playGame(){
+    function playGame() {
         let humanScore = 0;
         let computerScore = 0;
         
@@ -58,13 +58,6 @@ function capitalize(word){
             console.log(`You Won! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}!`);  
         }    
         } 
-        
-        for (let i = 0; i < 5; i++) {
-            const humanSelection = getHumanChoice();
-            const computerSelection = getComputerChoice();
-
-            playRound(humanSelection, computerSelection);
-        }
 
         if (humanScore > computerScore) {
             console.log ("You won! Congratulations!");

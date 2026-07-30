@@ -18,19 +18,19 @@ function getComputerChoice() {
     const rockBtn = document.querySelector("#rock-btn");
     const paperBtn = document.querySelector("#paper-btn");
     const scissorsBtn = document.querySelector("#scissors-btn");
-    const results = document.querySelector("#results");
+    const resultsDiv = document.querySelector("#results");
     
 //Main round    
   function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
-      console.log("It's a tie!");
+      resultsDiv = ("It's a tie!");
     } else if (humanChoice === "rock" && computerChoice === "scissors"
       || humanChoice === "scissors" && computerChoice === "paper"
       || humanChoice === "paper" && computerChoice === "rock") {
-      console.log(`You win! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}!`);
+      resultsDiv = (`You win! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}!`);
       humanScore ++;
     } else {
-    console.log(`You lost. ${capitalize(computerChoice)} beats ${capitalize(humanChoice)}`);
+    resultsDiv = (`You lost. ${capitalize(computerChoice)} beats ${capitalize(humanChoice)}`);
     computerScore ++;
     }
 }   

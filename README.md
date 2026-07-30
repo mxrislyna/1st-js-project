@@ -1,1 +1,2 @@
-That was super fun!
+Rock, Paper and Scissors simple UI.
+

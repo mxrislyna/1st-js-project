@@ -23,15 +23,23 @@ function getComputerChoice() {
 //Main round    
   function playRound(humanChoice, computerChoice) {
     if (humanChoice === computerChoice) {
-      resultsDiv = ("It's a tie!");
+      resultsDiv.textContent = "It's a tie!";
     } else if (humanChoice === "rock" && computerChoice === "scissors"
       || humanChoice === "scissors" && computerChoice === "paper"
       || humanChoice === "paper" && computerChoice === "rock") {
-      resultsDiv = (`You win! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}!`);
       humanScore ++;
+      resultsDiv.textContent = `You win! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}. Score: ${humanScore} - ${computerScore}`;
+      
     } else {
-    resultsDiv = (`You lost. ${capitalize(computerChoice)} beats ${capitalize(humanChoice)}`);
     computerScore ++;
+    resultsDiv.textContent = `You lost. ${capitalize(computerChoice)} beats ${capitalize(humanChoice)}. Score: ${humanScore} - ${computerScore}`;  
+    }
+
+    //Announce winner
+    if (humanScore === 5) {
+        resultsDiv.textContent = "5 points! You win!"
+    } else if (computerScore === 5) {
+        resultsDiv.textContent = "The computer have 5 points. You lost."
     }
 }   
 
@@ -50,3 +58,4 @@ scissorsBtn.addEventListener("click", () => {
     const computerSelection = getComputerChoice()
     playRound("scissors", computerSelection);
 });
+

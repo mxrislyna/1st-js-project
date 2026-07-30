@@ -57,7 +57,6 @@ function capitalize(word) {
             humanScore ++;  
             console.log(`You Won! ${capitalize(humanChoice)} beats ${capitalize(computerChoice)}!`);  
         }    
-        } 
 
         if (humanScore > computerScore) {
             console.log ("You won! Congratulations!");
